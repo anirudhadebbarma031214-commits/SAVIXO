@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="SAVIXO helps you compare shopping options and make informed buying decisions.">
+  <title>SAVIXO — Shop Smarter. Save More.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-brand"><span class="brand-mark">S</span><span>SAVIXO</span></div>
+    <section class="auth-card">
+      <div class="eyebrow">SMARTER SHOPPING STARTS HERE</div>
+      <h1 id="auth-title">Welcome back.</h1>
+      <p class="muted" id="auth-subtitle">Sign in to continue to your personal shopping space.</p>
+      <div class="auth-tabs"><button class="tab active" id="signin-tab" type="button">Sign in</button><button class="tab" id="signup-tab" type="button">Create account</button></div>
+      <form id="auth-form">
+        <label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <div id="legal-consent" class="legal-consent hidden"><label class="checkline"><input id="accept-legal" type="checkbox"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and acknowledge the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><p class="tiny muted">You must actively tick this box to create an account.</p></div>
+        <button class="primary full" id="auth-submit" type="submit">Sign in <span>→</span></button>
+        <button class="text-button hidden" id="forgot-button" type="button">Forgot password?</button>
+        <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="tiny muted center">Your account is required to use SAVIXO. Guest access is disabled.</p>
+    </section>
+    <footer class="auth-footer">© <span data-year></span> SAVIXO · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+  </div>
+
+  <div id="app-shell" class="hidden">
+    <header class="topbar"><a class="brand" href="#" aria-label="SAVIXO home"><span class="brand-mark">S</span><span>SAVIXO</span></a><nav class="main-nav"><a class="nav-link active" href="#discover">Discover</a><a class="nav-link" href="#watchlist">Watchlist</a><a class="nav-link" href="#deals">Deals</a></nav><div class="account"><span id="user-email" class="user-email"></span><button id="signout-button" class="outline small">Sign out</button></div></header>
+    <main>
+      <section class="hero" id="discover"><div class="hero-copy"><div class="eyebrow blue">BUY BETTER. NOT MORE.</div><h1>Find the right deal.<br><span>Keep more money.</span></h1><p>Explore products, compare shopping options and keep your favourites together.</p><div class="searchbar"><span>⌕</span><input id="product-search" type="search" placeholder="Search phones, laptops, headphones…" aria-label="Search demo products"><button id="search-button" class="primary">Search</button></div><div class="hero-note">Search currently uses sample catalogue data. Live retailer prices are not connected yet.</div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="deal-card"><div class="deal-icon">✦</div><div class="tiny muted">YOUR SMART SHOPPING SPACE</div><strong>Compare with confidence.</strong><span class="deal-line"></span><span class="deal-line short"></span><span class="deal-pill">SAVIXO PICKS</span></div></div></section>
+      <section class="content-section"><div class="section-heading"><div><div class="eyebrow">EXPLORE</div><h2>Popular categories</h2></div></div><div class="categories" id="categories"><button class="category active" data-category="All">✦ <span>All</span></button><button class="category" data-category="Phones">▣ <span>Phones</span></button><button class="category" data-category="Laptops">▤ <span>Laptops</span></button><button class="category" data-category="Audio">♫ <span>Audio</span></button><button class="category" data-category="Accessories">⌁ <span>Accessories</span></button></div></section>
+      <section class="content-section" id="deals"><div class="section-heading"><div><div class="eyebrow">THE DISCOVERY LIST</div><h2>Explore products</h2><p class="muted">Illustrative products and prices for the first preview.</p></div><span class="sample-tag">SAMPLE DATA</span></div><div id="product-grid" class="product-grid"></div><p id="empty-state" class="empty-state hidden">No matching sample products. Try another search.</p></section>
+      <section class="watch-section" id="watchlist"><div><div class="eyebrow blue">YOUR SHORTLIST</div><h2>Saved for later</h2><p class="muted">Keep interesting products in one place on this device.</p></div><div id="watchlist-items" class="watchlist-items"><p class="muted">Your watchlist is empty. Save a product to see it here.</p></div></section>
+      <section class="trust-strip"><div><strong>Clear information</strong><span>We label sample data clearly.</span></div><div><strong>Your account, your choice</strong><span>Sign out whenever you want.</span></div><div><strong>Built for smarter choices</strong><span>Compare before you buy.</span></div></section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">S</span><span>SAVIXO</span></a><span class="muted">Shop Smarter. Save More.</span><div class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="cookie-policy.html">Cookie Policy</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a></div><span class="tiny muted">© <span data-year></span> SAVIXO</span></footer>
+  </div>
+</body></html>

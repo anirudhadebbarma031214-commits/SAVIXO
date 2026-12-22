@@ -1,6 +1,6 @@
 /* SAVIXO starter app. Configure your own Supabase project before enabling real accounts. */
-const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://wkqmmsknfqktdrtgwfza.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_-7jZuukfK9UGF4ag_j766w_1UjjBKEA";
 const supabaseReady = window.supabase && SUPABASE_URL.includes(".supabase.co") && !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $ = (id) => document.getElementById(id);

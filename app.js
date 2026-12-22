@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 let authMode = "signin";
 let currentCategory = "All";
 let saved = JSON.parse(localStorage.getItem("savixo-watchlist") || "[]");
-const products = [
+let products = [
  {id:"p1",name:"Nova X Pro Smartphone",category:"Phones",price:24999,icon:"📱",note:"Illustrative price · not live"},
  {id:"p2",name:"AirLite Wireless Headphones",category:"Audio",price:2999,icon:"🎧",note:"Illustrative price · not live"},
  {id:"p3",name:"CreatorBook 14 Laptop",category:"Laptops",price:54990,icon:"💻",note:"Illustrative price · not live"},
@@ -17,6 +17,22 @@ const products = [
  {id:"p7",name:"Slim Wireless Mouse",category:"Accessories",price:899,icon:"🖱️",note:"Illustrative price · not live"},
  {id:"p8",name:"CreatorBook Air",category:"Laptops",price:68990,icon:"🧑‍💻",note:"Illustrative price · not live"}
 ];
+async function loadProductsFromDatabase(){
+ if(!sb)return;
+ try{
+  const {data,error}=await sb.from("products").select("id,name,category").eq("is_active",true).order("name");
+  if(error)throw error;
+  if(data&&data.length){
+   const demoCatalog=products;
+   products=data.map(item=>{
+    const demo=demoCatalog.find(p=>p.name===item.name);
+    return {id:item.id,name:item.name,category:item.category,price:demo?demo.price:0,icon:demo?demo.icon:"🛍️",note:"Illustrative demo price · not live"};
+   });
+   renderProducts();
+   renderWatchlist();
+  }
+ }catch(error){console.warn("SAVIXO database catalog load failed:",error.message)}
+}
 function money(n){return "₹"+n.toLocaleString("en-IN")}
 function setMode(mode){authMode=mode; $("signin-tab").classList.toggle("active",mode==="signin");$("signup-tab").classList.toggle("active",mode==="signup");$("auth-title").textContent=mode==="signin"?"Welcome back.":"Create your account."; $("auth-subtitle").textContent=mode==="signin"?"Sign in to continue to your personal shopping space.":"Join SAVIXO to save products and explore deals."; $("auth-submit").innerHTML=mode==="signin"?'Sign in <span>→</span>':'Create account <span>→</span>'; $("legal-consent").classList.toggle("hidden",mode!=="signup");$("forgot-button").classList.toggle("hidden",mode!=="signin");$("auth-password").autocomplete=mode==="signin"?"current-password":"new-password";$("auth-message").textContent=""}
 function showApp(user){$("auth-screen").classList.add("hidden");$("app-shell").classList.remove("hidden");$("user-email").textContent=user.email||"Signed in";renderProducts();renderWatchlist()}
@@ -34,4 +50,5 @@ $("search-button").addEventListener("click",renderProducts);$("product-search").
 $("categories").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;currentCategory=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
 document.querySelectorAll("[data-year]").forEach(x=>x.textContent=new Date().getFullYear());
 if(sb)sb.auth.onAuthStateChange((_event,session)=>{if(session)showApp(session.user);else showAuth()});
+loadProductsFromDatabase();
 refreshSession();
